@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="description" content="Интерактивная 3D-открытка с Новым 2027 годом" />
+    <title>С Новым 2027 годом!</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <style>
+      /* Критический тёмный фон: страница и canvas не мигнут белым до загрузки основных стилей */
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #05070f;
+        color: #f2f5ff;
+      }
+      #scene {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #05070f;
+      }
+    </style>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%E2%9D%84%EF%B8%8F</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Unbounded:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div id="overlay">
+      <section class="caption caption--hero" data-caption="hero">
+        <p class="kicker">31 декабря · скоро Новый год</p>
+        <h1 class="hero-title">Зимняя сказка</h1>
+        <p class="lead">Листайте вниз — впереди путешествие в Новый год</p>
+        <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      </section>
+
+      <section class="caption caption--left" data-caption="forest">
+        <p class="kicker">Глава первая</p>
+        <h2>Тихий зимний лес</h2>
+        <p>Каждая снежинка здесь хранит чьё-то желание.</p>
+      </section>
+
+      <section class="caption caption--right" data-caption="village">
+        <p class="kicker">Глава вторая</p>
+        <h2>Тёплые окна</h2>
+        <p>В домах уже пахнет мандаринами и пирогами.</p>
+      </section>
+
+      <section class="caption caption--left" data-caption="wish">
+        <p class="kicker">Глава третья</p>
+        <h2>Загадайте желание</h2>
+        <p>И зажгите огни на ёлке — пусть всё сбудется.</p>
+      </section>
+
+      <section class="caption caption--finale" data-caption="finale">
+        <h2 class="finale-title">С Новым годом!</h2>
+        <p>Пусть 2027-й принесёт счастье, тепло и настоящие чудеса.</p>
+        <button class="replay" type="button" id="replay">Пролистать ещё раз</button>
+      </section>
+
+      <button class="fs-btn" type="button" id="fsToggle" aria-label="Во весь экран" title="Во весь экран (F)">
+        <svg class="fs-btn__expand" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+        <svg class="fs-btn__shrink" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+        </svg>
+      </button>
+
+      <div class="progress" aria-hidden="true"><div class="progress__thumb" id="progressThumb"></div></div>
+    </div>
+
+    <div class="scroll-space" aria-hidden="true"></div>
+
+    <div id="loader">
+      <div class="loader__snow"></div>
+      <p>Зажигаем огни…</p>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

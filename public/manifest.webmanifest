@@ -1,0 +1,17 @@
+{
+  "name": "Зимняя сказка — С Новым 2027 годом!",
+  "short_name": "Зимняя сказка",
+  "description": "Интерактивная 3D-открытка с Новым 2027 годом",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
