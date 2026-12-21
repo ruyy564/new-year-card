@@ -25,6 +25,35 @@ npm run build    # проверка типов + сборка в dist/
 npm run preview  # локальный просмотр сборки
 ```
 
+## Открыть в облаке и поделиться ссылкой
+
+**Готовая ссылка (GitHub Pages):** https://ruyy564.github.io/new-year-card/
+
+Каждый пуш в `master` пересобирает проект и публикует `dist/` (`.github/workflows/pages.yml`).
+
+**Песочница CodeSandbox (живой редактор + превью):**
+
+- https://codesandbox.io/s/github/ruyy564/new-year-card
+
+Окружение описано файлами в репозитории, поэтому песочница поднимается сама:
+
+| Файл | Что делает |
+| ---- | ---------- |
+| `.codesandbox/tasks.json` | `npm install` при старте и автозапуск `npm run dev`; порт **5173** открывается как Preview |
+| `.devcontainer/devcontainer.json` | образ Node 22 + `npm install`; тот же файл использует GitHub Codespaces |
+
+**GitHub Codespaces:** https://codespaces.new/ruyy564/new-year-card — после открытия выполнить `npm run dev` (порт 5173 пробрасывается сам).
+
+**StackBlitz (WebContainers):** https://stackblitz.com/github/ruyy564/new-year-card
+
+> В браузерных песочницах (StackBlitz, CodeSandbox Browser Sandbox) плагин сборки
+> `inlineSingleFile()` из `vite.config.ts` не мешает: он подключён только к
+> `apply: 'build'`, а `node:fs` / `node:path` импортируются лениво внутри хуков.
+> Поэтому `npm run dev` работает и там.
+
+**Поделиться без хостинга:** `npm run build` → отправить один файл
+`dist/index.html` (открывается двойным кликом и в мессенджерах).
+
 ## Полный экран
 
 - **Кнопка ⤢ в правом верхнем углу** — включает/выключает полноэкранный режим (Fullscreen API, `src/fullscreen.ts`).

@@ -1,11 +1,14 @@
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
 /**
  * Сборка в один самодостаточный файл: JS и CSS инлайнятся в dist/index.html.
  * Такой файл работает даже при открытии двойным кликом (file://), без сервера,
  * и его можно переслать в мессенджере как обычную открытку.
+ *
+ * Node-модули (node:fs, node:path) подключаются лениво, через динамический
+ * import внутри хуков: плагин срабатывает только на этапе build, а сам
+ * vite.config.ts остаётся загружаемым и в браузерных песочницах
+ * (CodeSandbox Browser Sandbox, StackBlitz), где Node-API нет.
  */
 function inlineSingleFile(): Plugin {
   let outDir = 'dist';
@@ -13,10 +16,14 @@ function inlineSingleFile(): Plugin {
     name: 'ny-inline-single-file',
     apply: 'build',
     enforce: 'post',
-    configResolved(config) {
+    async configResolved(config) {
+      const { resolve } = await import('node:path');
       outDir = resolve(config.root, config.build.outDir);
     },
-    closeBundle() {
+    async closeBundle() {
+      const { existsSync, readFileSync, rmSync, writeFileSync } = await import('node:fs');
+      const { resolve } = await import('node:path');
+
       const htmlPath = resolve(outDir, 'index.html');
       if (!existsSync(htmlPath)) return;
 

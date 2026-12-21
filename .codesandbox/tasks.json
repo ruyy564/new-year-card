@@ -1,0 +1,24 @@
+{
+  "$schema": "https://codesandbox.io/schemas/tasks.json",
+  "setupTasks": [
+    {
+      "name": "Установка зависимостей",
+      "command": "npm install"
+    }
+  ],
+  "tasks": {
+    "dev": {
+      "name": "Дев-сервер (Vite)",
+      "command": "npm run dev",
+      "runAtStart": true,
+      "preview": {
+        "port": 5173,
+        "prLink": "direct"
+      }
+    },
+    "build": {
+      "name": "Сборка одного файла",
+      "command": "npm run build"
+    }
+  }
+}
