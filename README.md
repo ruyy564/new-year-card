@@ -27,15 +27,23 @@ npm run preview  # локальный просмотр сборки
 
 ## Открыть в облаке и поделиться ссылкой
 
-**Готовая ссылка (GitHub Pages):** https://ruyy564.github.io/new-year-card/
-
-Каждый пуш в `master` пересобирает проект и публикует `dist/` (`.github/workflows/pages.yml`).
-
 **Песочница CodeSandbox (живой редактор + превью):**
 
 - https://codesandbox.io/s/github/ruyy564/new-year-card
 
-Окружение описано файлами в репозитории, поэтому песочница поднимается сама:
+Открывается редактор; через ~1 минуту CodeSandbox сам ставит зависимости и запускает
+`npm run dev` — в панели DevTools внизу появится «Running previews → Preview: 5173».
+Ссылка вида `https://<id>-5173.csb.app/` публичная: её можно отправить получателю
+(он увидит предупреждение CodeSandbox → «Yes, proceed to preview»).
+
+**Готовый публичный адрес (GitHub Pages):** https://ruyy564.github.io/new-year-card/
+
+Собирается и публикуется workflow `.github/workflows/pages.yml` при каждом пуше в `master`.
+Один раз нужно переключить источник: GitHub → Settings → Pages → Build and deployment →
+Source → **GitHub Actions** (пока источник — ветка, Pages отдаёт сырой корень репозитория,
+а не собранный `dist/`).
+
+Окружение песочницы описано файлами в репозитории, поэтому она поднимается сама:
 
 | Файл | Что делает |
 | ---- | ---------- |
